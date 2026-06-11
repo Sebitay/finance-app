@@ -1,10 +1,3 @@
-//
-//  Item.swift
-//  finance-app
-//
-//  Created by Sebastian Valenzuela on 10-06-26.
-//
-
 import Foundation
 import SwiftData
 
