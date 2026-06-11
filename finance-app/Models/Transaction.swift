@@ -7,7 +7,7 @@ final class Transaction {
     var userId: UUID
     var amount: Double
     var timestamp: Date
-    var transactionDescription: String
+    var desc: String
     var updatedAt: Date
     var isDeleted: Bool
     var isSynced: Bool
@@ -19,7 +19,7 @@ final class Transaction {
         userId: UUID,
         amount: Double,
         timestamp: Date,
-        description: String,
+        description: String?,
         category: Category? = nil,
         updatedAt: Date = .now,
         isDeleted: Bool = false
@@ -28,7 +28,7 @@ final class Transaction {
         self.userId = userId
         self.amount = amount
         self.timestamp = timestamp
-        self.transactionDescription = description
+        self.desc = description ?? ""
         self.category = category
         self.updatedAt = updatedAt
         self.isDeleted = isDeleted
