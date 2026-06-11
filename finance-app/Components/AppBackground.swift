@@ -13,3 +13,14 @@ struct AppBackground: View {
         .ignoresSafeArea()
     }
 }
+
+struct TabScreen<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ZStack {
+            AppBackground()
+            content()
+        }
+    }
+}

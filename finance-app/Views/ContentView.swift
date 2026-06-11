@@ -1,18 +1,22 @@
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(AuthViewModel.self) private var authViewModel
-
     var body: some View {
-        ZStack {
-            AppBackground()
-
-            VStack {
-                Text("App Principal")
-                Button("Cerrar sesión") {
-                    authViewModel.logout()
+        TabView {
+            TabScreen { TransactionView() }
+                .tabItem {
+                    Label("Transactions", systemImage: "list.bullet")
                 }
-            }
+
+            TabScreen { CategoryView() }
+                .tabItem {
+                    Label("Categories", systemImage: "folder")
+                }
+
+            TabScreen { StatsView() }
+                .tabItem {
+                    Label("Statistics", systemImage: "chart.bar")
+                }
         }
     }
 }

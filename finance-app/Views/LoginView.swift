@@ -80,7 +80,7 @@ struct LoginView: View {
                 .onSubmit { focusedField = .password }
 
                 LoginField(
-                    title: "Contraseña",
+                    title: "Password",
                     text: $password,
                     icon: "lock.fill",
                     isSecure: true
@@ -97,7 +97,7 @@ struct LoginView: View {
                         ProgressView()
                             .tint(.white)
                     } else {
-                        Text("Iniciar sesión")
+                        Text("Login")
                             .font(.headline)
                     }
                 }
@@ -146,7 +146,7 @@ struct LoginView: View {
             } catch let error as AuthError {
                 errorMessage = message(for: error)
             } catch {
-                errorMessage = "Ocurrió un error inesperado."
+                errorMessage = String(localized: "An unexpected error occurred")
             }
             isLoading = false
         }
@@ -155,15 +155,15 @@ struct LoginView: View {
     private func message(for error: AuthError) -> String {
         switch error {
         case .invalidCredentials:
-            return "RUT o contraseña incorrectos."
+            return String(localized: "Invalid RUT or password")
         case .sessionExpired:
-            return "Tu sesión expiró. Intenta de nuevo."
+            return String(localized: "Your session has expired")
         case .noRefreshToken:
-            return "No se encontró una sesión válida."
+            return String(localized: "No valid session found")
         case .invalidURL, .decodingError:
-            return "Error de configuración. Contacta soporte."
+            return String(localized: "Configuration error, Contact support")
         case .serverError:
-            return "Error del servidor. Intenta más tarde."
+            return String(localized: "Server error, Try again later")
         }
     }
 }
