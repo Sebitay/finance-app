@@ -18,7 +18,7 @@ struct TokenResponse: Codable {
 
 class AuthService {
     static let shared = AuthService()
-    private let baseURL = "http://localhost:8000"
+    private let baseURL = "https://finance-api.sebitay.cl"
     
     private init() {}
     

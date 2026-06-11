@@ -18,11 +18,21 @@ class AuthViewModel {
     init() {
         Task {
             await bootstrap()
+            await unlock()
         }
     }
 
     func bootstrap() async {
         state = .bootstrapping
+
+        guard await validateSession() else {
+            state = .unauthenticated
+            return
+        }
+    }
+
+    func unlock() async {
+        guard state == .bootstrapping else { return }
 
         guard await validateSession() else {
             state = .unauthenticated
