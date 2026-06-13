@@ -12,8 +12,20 @@ enum AuthState {
 @Observable
 class AuthViewModel {
     var state: AuthState = .bootstrapping
+    var currentUser: SessionUser?
 
     private var isAuthenticating = false
+
+    var resolvedUser: SessionUser? {
+        if let currentUser {
+            return currentUser
+        }
+        if let stored = KeychainManager.shared.getUser() {
+            currentUser = stored
+            return stored
+        }
+        return nil
+    }
 
     init() {
         Task {
@@ -26,7 +38,12 @@ class AuthViewModel {
         state = .bootstrapping
 
         guard await validateSession() else {
-            state = .unauthenticated
+            invalidateSession()
+            return
+        }
+
+        guard await loadUser() else {
+            invalidateSession()
             return
         }
     }
@@ -35,7 +52,12 @@ class AuthViewModel {
         guard state == .bootstrapping else { return }
 
         guard await validateSession() else {
-            state = .unauthenticated
+            invalidateSession()
+            return
+        }
+
+        guard resolvedUser != nil else {
+            invalidateSession()
             return
         }
 
@@ -43,7 +65,8 @@ class AuthViewModel {
     }
 
     func login(rut: String, pass: String) async throws {
-        _ = try await AuthService.shared.login(rut: rut, password: pass)
+        let user = try await AuthService.shared.login(rut: rut, password: pass)
+        currentUser = user
         state = .authenticated
     }
 
@@ -53,13 +76,28 @@ class AuthViewModel {
                 try? await AuthService.shared.logout(token: token)
             }
         }
-        KeychainManager.shared.deleteTokens()
-        state = .unauthenticated
+        invalidateSession()
     }
 
     func lock() {
         guard state == .authenticated else { return }
         state = .bootstrapping
+    }
+
+    private func loadUser() async -> Bool {
+        if let stored = KeychainManager.shared.getUser() {
+            currentUser = stored
+            return true
+        }
+
+        do {
+            let user = try await AuthService.shared.fetchCurrentUser()
+            KeychainManager.shared.saveUser(user)
+            currentUser = user
+            return true
+        } catch {
+            return false
+        }
     }
 
     private func validateSession() async -> Bool {
@@ -72,12 +110,17 @@ class AuthViewModel {
                 _ = try await AuthService.shared.refresh()
                 return true
             } catch {
-                KeychainManager.shared.deleteTokens()
                 return false
             }
         }
 
         return true
+    }
+
+    private func invalidateSession() {
+        KeychainManager.shared.clearSession()
+        currentUser = nil
+        state = .unauthenticated
     }
 
     private func authenticateBiometrics() async {
@@ -89,7 +132,11 @@ class AuthViewModel {
         var error: NSError?
 
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
-            state = .authenticated
+            if resolvedUser != nil {
+                state = .authenticated
+            } else {
+                invalidateSession()
+            }
             return
         }
 
@@ -102,7 +149,7 @@ class AuthViewModel {
             }
         }
 
-        if success {
+        if success, resolvedUser != nil {
             state = .authenticated
         }
     }

@@ -6,6 +6,7 @@ class KeychainManager {
     
     private let accessTokenKey = "access_token"
     private let refreshTokenKey = "refresh_token"
+    private let userKey = "session_user"
     
     private init() {}
     
@@ -34,6 +35,33 @@ class KeychainManager {
         let accessDeleted = delete(key: accessTokenKey)
         let refreshDeleted = delete(key: refreshTokenKey)
         return accessDeleted && refreshDeleted
+    }
+
+    @discardableResult
+    func saveUser(_ user: SessionUser) -> Bool {
+        guard let data = try? JSONEncoder().encode(user),
+              let json = String(data: data, encoding: .utf8) else {
+            return false
+        }
+        return save(key: userKey, value: json)
+    }
+
+    func getUser() -> SessionUser? {
+        guard let json = get(key: userKey),
+              let data = json.data(using: .utf8) else {
+            return nil
+        }
+        return try? JSONDecoder().decode(SessionUser.self, from: data)
+    }
+
+    @discardableResult
+    func deleteUser() -> Bool {
+        delete(key: userKey)
+    }
+
+    func clearSession() {
+        deleteTokens()
+        deleteUser()
     }
 
     private func save(key: String, value: String) -> Bool {
