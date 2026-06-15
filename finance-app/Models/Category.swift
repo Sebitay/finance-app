@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import SwiftUI
 
 @Model
 final class Category {
@@ -32,5 +33,16 @@ final class Category {
         self.updatedAt = updatedAt
         self.isDeleted = isDeleted
         self.isSynced = false
+    }
+}
+
+extension Category {
+    var colorValue: Color? {
+        guard let color else { return nil }
+        return Color.fromHex(color)
+    }
+
+    func resolvedColor(fallback: Color = .secondary) -> Color {
+        colorValue ?? fallback
     }
 }

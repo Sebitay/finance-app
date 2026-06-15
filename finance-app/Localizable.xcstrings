@@ -34,6 +34,9 @@
         }
       }
     },
+    "Categories" : {
+
+    },
     "Category" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41,6 +44,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Categorias"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
           }
         }
       }
@@ -96,6 +110,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finance"
+          }
+        }
+      }
+    },
+    "Icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono"
           }
         }
       }
@@ -162,6 +187,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mes"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
+          }
+        }
+      }
+    },
+    "New category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nueva categoria"
           }
         }
       }
@@ -276,6 +323,9 @@
         }
       }
     },
+    "Time range" : {
+
+    },
     "Today" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -297,6 +347,9 @@
           }
         }
       }
+    },
+    "Transactions" : {
+
     },
     "Transactions will appear here" : {
       "extractionState" : "manual",
